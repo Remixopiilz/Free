@@ -354,7 +354,7 @@ local function writeAndSubmit(code)
             if not box then break end
             local ok = pcall(function()
                 box:CaptureFocus()
-                box.Text = box.Text .. fullText
+                box.Text = box.Text .. formatCode(code)
                 box.CursorPosition = #fullText + 1
             end)
             if not ok then
@@ -370,7 +370,7 @@ local function writeAndSubmit(code)
     else
         local ok = pcall(function()
             textBox:CaptureFocus()
-            textBox.Text = textBox.Text .. fullText
+            textBox.Text = textBox.Text .. formatCode(code)
             textBox.CursorPosition = #fullText + 1
         end)
         if not ok then
